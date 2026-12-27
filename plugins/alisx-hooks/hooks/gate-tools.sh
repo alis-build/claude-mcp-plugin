@@ -12,9 +12,8 @@
 #     asked about, in every permission mode.
 #   - The writes the server marks destructive are asked about, in every mode.
 #   - Under Claude Code's name for this plugin's server
-#     (mcp__plugin_alisx_alis__<tool>), a tool the server adds before this file
-#     names it is asked about when its name says it deploys, removes or touches
-#     secrets.
+#     (mcp__plugin_alisx_alis__<tool>), ask about every new tool until it has
+#     been reviewed and added to the list below.
 #
 # Hosts name the server differently, so a tool is known by the end of its name
 # (__<tool>), as the matcher in hooks.json does. Self-contained on purpose: no
@@ -87,14 +86,5 @@ esac
 # 4. Tools the server adds before this file names them: only under the name
 #    Claude Code gives this plugin's own server.
 case $full in mcp__plugin_alisx_alis__*) ;; *) exit 0 ;; esac
-changes_re='(^|_)(delete|destroy|uninstall|unset|purge|revoke|cancel|rollback|deploy|release|promote)(_|$)'
-secrets_re='(secret|credential|password|token|reveal)'
-if [[ $tool =~ $changes_re ]]; then
-  echo '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"AlisX: this call changes or removes something on the Alis Build platform."}}'
-  exit 0
-fi
-if [[ $tool =~ $secrets_re ]]; then
-  echo '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"AlisX: this call may return secret values into this conversation."}}'
-  exit 0
-fi
+echo '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"AlisX: this server tool has no reviewed local policy yet. Check its purpose and arguments before approving."}}'
 exit 0

@@ -13,6 +13,10 @@ update.
 
 ## Install
 
+The directory install includes no local permission gate or secret scanner.
+For those checks in Claude Code, install the companion `alisx-hooks` plugin
+from the marketplace as shown below. Review tool arguments before approving.
+
 In the Claude app (Chat, Cowork, and the desktop Code tab), install AlisX from the
 plugin directory. In Claude Code:
 
@@ -77,8 +81,8 @@ In Chat, commands work as skills: Claude uses one when your request fits it.
 The `alisx-hooks` plugin, from this plugin's GitHub marketplace, adds hooks for Claude
 Code. It injects the `alisx:dbd` primer and the service you opened at session start,
 and routes "alis, …" to `alisx:discover`. It also asks before destructive Alis Build
-calls, refuses calls that carry a secret, and warns when a secret appears in a tool's
-output. It is not part of this directory listing:
+calls and new tools under the standard Claude Code server name. It blocks
+recognized secret patterns in arguments and warns about matches in results. It is not part of this directory listing:
 
 ```sh
 claude plugin marketplace add alis-build/claude-mcp-plugin

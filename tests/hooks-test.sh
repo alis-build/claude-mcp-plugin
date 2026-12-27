@@ -154,14 +154,14 @@ expect_eq "destructive: delete_skill asks" "$(gate delete_skill '{"skill":"x"}' 
 expect_eq "destructive: update_skill asks" "$(gate update_skill '{"skill":"x","summary":"y"}' | decides)" ask
 expect_eq "destructive under another host's server name asks" "$(gate delete_skill '{"skill":"x"}' mcp__Alis_Build__ | decides)" ask
 expect_eq "write: send_message keeps Claude's handling" "$(gate send_message '{"conversation":"tickets/1","message":"hi"}')" ""
-expect_eq "unknown future write: no answer" "$(gate create_build '{"package":"a.b.c.v1"}')" ""
-expect_eq "future read: no answer" "$(gate list_operations '{}')" ""
+expect_eq "unknown future write: asks" "$(gate create_build '{"package":"a.b.c.v1"}' | decides)" ask
+expect_eq "future read: asks" "$(gate list_operations '{}' | decides)" ask
 expect_eq "future deploy: asks" "$(gate deploy_version '{"version":"1.2.3"}' | decides)" ask
 expect_eq "future secret read: asks" "$(gate list_environment_secrets '{}' | decides)" ask
 expect_eq "future tools on another server: no answer" "$(gate deploy_version '{}' mcp__other__)" ""
 expect_eq "production flag asks even on a read" "$(gate get_deployment '{"confirm_production":true}' | decides)" ask
 expect_eq "reveal asks" "$(gate list_environment_variables '{"reveal": true}' | decides)" ask
-expect_eq "reveal false: no answer" "$(gate list_environment_variables '{"reveal":false}')" ""
+expect_eq "reveal false: no answer" "$(gate list_skills '{"reveal":false}')" ""
 expect_eq "force asks" "$(gate update_build '{"force":true}' | decides)" ask
 a="$(gate start_conversation '{"message":"my key is AKIAQWERTYUIOPASDFGHJ ok"}')"
 expect_eq "a secret in the arguments is refused" "$(printf '%s' "$a" | decides)" deny

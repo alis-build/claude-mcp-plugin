@@ -1,5 +1,9 @@
 # AlisX plugins for Claude
 
+**Installation scope.** The directory install includes MCP access and skills only.
+For local approval checks and secret warnings, install the companion hooks in
+Claude Code. Review the data and requested permissions before connecting.
+
 Two plugins that connect Claude to Alis Build through its MCP server at
 `https://mcp.alisx.com`. They mirror the `alis` CLI's own plugin
 ([alis-build/claude-plugin](https://github.com/alis-build/claude-plugin)), with the MCP
@@ -64,8 +68,11 @@ YAML and images, nothing starting with `#!`, and no hooks.
 
 The server ([alis.os.mcp.v1](https://github.com/alis-build/alis), `os/mcp/v1`) is
 growing towards everything the CLI does. Its new tools reach Claude without a plugin
-release. Until the gate names them, Claude Code's own name for them falls back to
-name rules (deploy, delete, secrets: ask). To name them:
+release. Under Claude Code’s standard AlisX server name, the companion hook asks
+for approval on every unreviewed tool. Other hosts may assign another name.
+Server authorization must cover every client, including those without hooks.
+
+Review new tools before releasing the plugin.
 
 1. `scripts/sync-tools.sh [path/to/os/mcp/v1]` refreshes `tests/fixtures/mcp-tools.txt`
    from the server's `scopes` map.

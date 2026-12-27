@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] - 2026-12-27
+
+- AlisX explains which protections require the companion hooks and asks for
+  approval before calling a new tool without a documented policy.
+- alisx-hooks 0.3.0 asks about every unreviewed tool under the standard Claude
+  Code AlisX server name. Known reads keep the host’s existing permissions.
+
 ## [0.2.2] - 2026-11-16
 
 - Everything happens through the Alis MCP server's tools; the plugin no longer refers to the

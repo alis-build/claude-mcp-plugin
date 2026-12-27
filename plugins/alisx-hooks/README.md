@@ -36,9 +36,10 @@ Claude calls.
   `restore_skill_version`, `delete_skill`) always ask you, in every permission mode.
   So does any call whose arguments ask for production, a reveal or a forced change.
   A call whose arguments carry a secret-looking value is refused, so Claude takes the
-  value out before anything is sent. A tool the server adds later asks you when its
-  name says it deploys, removes or touches secrets. Everything else, reads included,
-  keeps Claude's normal permission prompt.
+  value out before anything is sent. Under Claude Code’s standard AlisX server name,
+  every new tool asks for approval until the local policy covers it. Hosts using a
+  different name can only match the known tools. Reviewed reads and ordinary
+  writes keep Claude’s normal permission prompt.
 - **Secret warnings** (`warn-secrets.sh`): after each tool call, the result and
   arguments are checked for secret-looking values (patterns in
   `hooks/secret-patterns.tsv`). These include Stripe, GitHub, npm, PyPI, Linear,
